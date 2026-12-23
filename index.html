@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Link Start // Aincrad Database</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +31,7 @@
       background-attachment: fixed;
       color: var(--text-main);
       height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -55,26 +56,27 @@
     ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--sao-cyan); }
 
+    /* ===== HEADER ===== */
     header {
       position: relative;
       z-index: 20;
-      padding: 12px 24px;
-      background: rgba(8, 15, 29, 0.9);
+      padding: 10px 16px;
+      background: rgba(8, 15, 29, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-hud);
       box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
     }
 
-    .hud-brand { display: flex; align-items: center; gap: 14px; }
+    .hud-brand { display: flex; align-items: center; gap: 12px; }
 
     .sao-diamond {
-      width: 32px; height: 32px;
+      width: 28px; height: 28px;
       border: 2px solid var(--sao-cyan);
       transform: rotate(45deg);
       display: grid; place-items: center;
@@ -83,13 +85,13 @@
     }
     .sao-diamond::after {
       content: "";
-      width: 13px; height: 13px;
+      width: 11px; height: 11px;
       background: var(--sao-cyan);
     }
 
     .brand-text h1 {
       font-family: 'Exo 2', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.1rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -99,17 +101,17 @@
 
     .brand-sub {
       font-family: 'Exo 2', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--sao-cyan);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .status-dot {
-      width: 7px; height: 7px;
+      width: 6px; height: 6px;
       border-radius: 50%;
       background: var(--sao-emerald);
       box-shadow: 0 0 8px var(--sao-emerald);
@@ -118,7 +120,7 @@
     .hud-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
 
@@ -127,17 +129,17 @@
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid var(--border-hud);
       color: #fff;
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 4px;
-      font-size: 0.88rem;
-      width: 240px;
+      font-size: 0.85rem;
+      width: 200px;
       transition: all 0.2s;
     }
     input[type="search"]:focus {
       outline: none;
       border-color: var(--sao-cyan);
       box-shadow: 0 0 14px var(--sao-cyan-glow);
-      width: 280px;
+      width: 240px;
     }
 
     .hud-btn {
@@ -148,10 +150,10 @@
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 4px;
       cursor: pointer;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       transition: all 0.2s;
       display: inline-flex;
       align-items: center;
@@ -164,32 +166,35 @@
     }
     .hud-btn input { display: none; }
 
+    /* ===== LIST NAV ===== */
     #list-nav {
       position: relative;
       z-index: 15;
       display: flex;
-      gap: 8px;
-      padding: 8px 24px;
-      background: rgba(8, 15, 29, 0.7);
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(8, 15, 29, 0.75);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       overflow-x: auto;
       white-space: nowrap;
       flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
     }
 
     .nav-pill {
       font-family: 'Exo 2', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 5px 13px;
+      letter-spacing: 0.03em;
+      padding: 5px 11px;
       border-radius: 3px;
       background: rgba(30, 41, 59, 0.7);
       border: 1px solid rgba(148, 163, 184, 0.2);
       color: var(--text-dim);
       cursor: pointer;
       transition: all 0.15s;
+      flex-shrink: 0;
     }
     .nav-pill:hover, .nav-pill.active {
       border-color: var(--sao-cyan);
@@ -197,45 +202,128 @@
       background: rgba(56, 189, 248, 0.15);
     }
 
+    /* ===== LOADING ===== */
+    #loading-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 11, 20, 0.8);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    #loading-overlay.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .whirl-container {
+      position: relative;
+      width: 280px;
+      height: 280px;
+    }
+
+    .whirl-card {
+      position: absolute;
+      width: 120px;
+      height: 58px;
+      background: var(--glass-card);
+      border: 1px solid var(--sao-cyan);
+      border-radius: 6px;
+      box-shadow: 0 0 16px var(--sao-cyan-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.65rem;
+      color: var(--sao-cyan);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      left: 50%;
+      top: 50%;
+      margin-left: -60px;
+      margin-top: -29px;
+      animation: whirl 1.8s linear infinite;
+    }
+    .whirl-card:nth-child(1) { animation-delay: 0s; }
+    .whirl-card:nth-child(2) { animation-delay: -0.3s; }
+    .whirl-card:nth-child(3) { animation-delay: -0.6s; }
+    .whirl-card:nth-child(4) { animation-delay: -0.9s; }
+    .whirl-card:nth-child(5) { animation-delay: -1.2s; }
+    .whirl-card:nth-child(6) { animation-delay: -1.5s; }
+
+    @keyframes whirl {
+      0%   { transform: rotate(0deg)   translateX(100px) rotate(0deg)   scale(0.85); opacity: 0.65; }
+      50%  { transform: rotate(180deg) translateX(100px) rotate(-180deg) scale(1);    opacity: 1; }
+      100% { transform: rotate(360deg) translateX(100px) rotate(-360deg) scale(0.85); opacity: 0.65; }
+    }
+
+    .loading-text {
+      position: absolute;
+      bottom: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sao-cyan);
+      text-shadow: 0 0 12px var(--sao-cyan-glow);
+      white-space: nowrap;
+    }
+
     #status {
       position: relative;
       z-index: 5;
       margin: auto;
-      padding: 28px 36px;
+      padding: 24px 28px;
       background: var(--glass-panel);
       border: 1px solid var(--sao-cyan);
       box-shadow: 0 0 30px var(--sao-cyan-glow);
       border-radius: 6px;
       text-align: center;
-      max-width: 480px;
+      max-width: 440px;
       font-family: 'Exo 2', sans-serif;
     }
 
+    /* ===== BOARD ===== */
     #board {
       position: relative;
       z-index: 5;
       flex: 1;
       display: flex;
-      gap: 16px;
-      padding: 16px 20px 24px;
+      gap: 14px;
+      padding: 14px 16px 20px;
       overflow-x: auto;
       overflow-y: hidden;
       align-items: flex-start;
+      -webkit-overflow-scrolling: touch;
     }
 
     .list {
       background: var(--glass-panel);
       backdrop-filter: blur(12px);
       border-radius: 8px;
-      width: 300px;
-      min-width: 300px;
+      width: 290px;
+      min-width: 290px;
       max-height: 100%;
       display: flex;
       flex-direction: column;
       border: 1px solid var(--border-hud);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       position: relative;
       flex-shrink: 0;
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .list.settled {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     .list::before {
@@ -248,10 +336,10 @@
     }
 
     .list-header {
-      padding: 14px 14px 12px;
+      padding: 12px 13px 10px;
       font-family: 'Exo 2', sans-serif;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       display: flex;
@@ -266,23 +354,25 @@
       background: rgba(56, 189, 248, 0.15);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: var(--sao-cyan);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 3px;
     }
 
     .cards {
-      padding: 10px;
+      padding: 9px;
       overflow-y: auto;
       overflow-x: hidden;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
       min-height: 0;
+      -webkit-overflow-scrolling: touch;
     }
 
+    /* ===== NORMAL CARD ===== */
     .card {
       background: var(--glass-card);
       border-radius: 6px;
@@ -292,18 +382,16 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       flex-shrink: 0;
     }
-
     .card:hover {
       background: var(--glass-card-hover);
       border-color: var(--sao-cyan);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 14px rgba(56, 189, 248, 0.22);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4), 0 0 12px rgba(56, 189, 248, 0.2);
     }
 
-    /* Only real images get this class */
     .card-cover-img {
       width: 100%;
-      height: 160px;
+      height: 140px;
       object-fit: cover;
       object-position: center top;
       display: block;
@@ -311,30 +399,29 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* Thin color bar only when there is a real color cover */
     .card-cover-color {
-      height: 6px;
+      height: 4px;
       width: 100%;
     }
 
     .card-inner {
-      padding: 11px 13px 12px;
+      padding: 10px 12px 11px;
     }
 
     .labels {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 7px;
+      gap: 4px;
+      margin-bottom: 6px;
     }
 
     .label {
       font-family: 'Exo 2', sans-serif;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 3px;
       color: #fff;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
@@ -342,7 +429,7 @@
 
     .card-title {
       font-family: 'Exo 2', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       line-height: 1.35;
       color: #f8fafc;
@@ -350,8 +437,8 @@
     }
 
     .card-snippet {
-      margin-top: 5px;
-      font-size: 0.78rem;
+      margin-top: 4px;
+      font-size: 0.76rem;
       color: var(--text-dim);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -363,15 +450,67 @@
     .card-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 9px;
-      padding-top: 7px;
+      gap: 7px;
+      margin-top: 8px;
+      padding-top: 6px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       font-family: 'Exo 2', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--sao-cyan);
     }
 
+    /* ===== CATEGORY / SECTION HEADER CARD ===== */
+    .card.section-header {
+      background: rgba(14, 28, 52, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-left: 3px solid var(--sao-cyan);
+      cursor: default;
+    }
+    .card.section-header:hover {
+      transform: none;
+      box-shadow: none;
+      background: rgba(14, 28, 52, 0.85);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .card.section-header .card-inner {
+      padding: 8px 12px;
+    }
+    .card.section-header .card-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sao-cyan);
+      text-align: left;
+    }
+    .card.section-header .card-badges,
+    .card.section-header .card-snippet,
+    .card.section-header .labels {
+      display: none;
+    }
+
+    /* Divider style for pure separators (---) */
+    .card.section-divider {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      cursor: default;
+      height: 12px;
+      margin: 4px 0;
+    }
+    .card.section-divider:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    .card.section-divider .card-inner {
+      padding: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.35), transparent);
+      margin: 5px 8px;
+    }
+    .card.section-divider .card-title { display: none; }
+
+    /* ===== MODAL ===== */
     dialog {
       margin: auto;
       background: rgba(11, 19, 36, 0.97);
@@ -386,7 +525,6 @@
       padding: 0;
       overflow: hidden;
     }
-
     dialog::backdrop {
       background: rgba(3, 7, 15, 0.82);
       backdrop-filter: blur(5px);
@@ -394,7 +532,7 @@
 
     .modal-hero {
       width: 100%;
-      max-height: 320px;
+      max-height: 280px;
       object-fit: cover;
       object-position: center top;
       display: block;
@@ -402,7 +540,7 @@
     }
 
     .modal-body {
-      padding: 22px 26px 28px;
+      padding: 20px 22px 26px;
       overflow-y: auto;
       max-height: calc(90vh - 40px);
     }
@@ -411,13 +549,12 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 8px;
     }
-
     .modal-top h2 {
       font-family: 'Exo 2', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: #fff;
       line-height: 1.3;
@@ -430,10 +567,10 @@
       color: #fca5a5;
       font-weight: 700;
       border-radius: 4px;
-      padding: 5px 12px;
+      padding: 5px 11px;
       cursor: pointer;
       text-transform: uppercase;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       flex-shrink: 0;
     }
     .close-btn:hover {
@@ -443,29 +580,28 @@
 
     .modal-meta {
       font-family: 'Exo 2', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--sao-cyan);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       letter-spacing: 0.04em;
     }
 
     .modal-desc {
       background: rgba(6, 11, 20, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 15px 18px;
+      padding: 14px 16px;
       border-radius: 5px;
-      line-height: 1.6;
-      font-size: 0.93rem;
-      margin-bottom: 18px;
+      line-height: 1.55;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
       word-break: break-word;
     }
-
     .modal-desc h1, .modal-desc h2, .modal-desc h3 {
       font-family: 'Exo 2', sans-serif;
       color: var(--sao-cyan);
       margin: 10px 0 6px;
     }
-    .modal-desc ul { padding-left: 20px; margin: 6px 0; }
+    .modal-desc ul { padding-left: 18px; margin: 6px 0; }
     .modal-desc a { color: var(--sao-cyan); text-decoration: underline; }
     .modal-desc code {
       background: rgba(56, 189, 248, 0.15);
@@ -476,11 +612,10 @@
 
     .attachments-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
     }
-
     .att-card {
       background: rgba(15, 23, 42, 0.8);
       border: 1px solid var(--border-hud);
@@ -490,49 +625,125 @@
       color: var(--text-main);
       display: flex;
       flex-direction: column;
-      transition: border-color 0.15s;
     }
-    .att-card:hover { border-color: var(--sao-cyan); }
-
     .att-card img {
       width: 100%;
-      height: 140px;
+      height: 120px;
       object-fit: cover;
       background: #060b14;
     }
-
     .att-name {
-      padding: 8px 10px;
-      font-size: 0.78rem;
+      padding: 7px 9px;
+      font-size: 0.75rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .checklist {
-      margin-top: 16px;
+      margin-top: 14px;
       background: rgba(6, 11, 20, 0.65);
       border: 1px solid rgba(56, 189, 248, 0.2);
-      padding: 14px;
+      padding: 12px;
       border-radius: 5px;
     }
     .checklist h4 {
       font-family: 'Exo 2', sans-serif;
-      margin-bottom: 8px;
-      font-size: 0.9rem;
+      margin-bottom: 7px;
+      font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--sao-cyan);
     }
     .check-item {
       display: flex;
-      gap: 8px;
-      font-size: 0.88rem;
-      padding: 4px 0;
+      gap: 7px;
+      font-size: 0.85rem;
+      padding: 3px 0;
     }
     .check-item.done {
       text-decoration: line-through;
       color: var(--text-dim);
+    }
+
+    /* ===================== MOBILE ===================== */
+    @media (max-width: 768px) {
+      header {
+        padding: 8px 12px;
+        gap: 8px;
+      }
+      .brand-text h1 { font-size: 0.95rem; }
+      .brand-sub { font-size: 0.58rem; }
+      input[type="search"] {
+        width: 100%;
+        max-width: 160px;
+        font-size: 0.8rem;
+      }
+      input[type="search"]:focus { width: 100%; max-width: 180px; }
+
+      #list-nav {
+        padding: 6px 10px;
+        gap: 5px;
+      }
+      .nav-pill {
+        font-size: 0.68rem;
+        padding: 4px 9px;
+      }
+
+      #board {
+        flex-direction: column;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 10px 10px 30px;
+        gap: 14px;
+        align-items: stretch;
+      }
+
+      .list {
+        width: 100%;
+        min-width: 0;
+        max-height: none;
+        /* on mobile lists expand fully – no internal scroll needed as much */
+      }
+
+      .cards {
+        max-height: none;
+        overflow-y: visible;
+      }
+
+      .card-cover-img {
+        height: 160px;
+      }
+
+      .whirl-container {
+        width: 240px;
+        height: 240px;
+      }
+      .whirl-card {
+        width: 100px;
+        height: 50px;
+        font-size: 0.6rem;
+        margin-left: -50px;
+        margin-top: -25px;
+      }
+      @keyframes whirl {
+        0%   { transform: rotate(0deg)   translateX(80px) rotate(0deg)   scale(0.85); opacity: 0.65; }
+        50%  { transform: rotate(180deg) translateX(80px) rotate(-180deg) scale(1);    opacity: 1; }
+        100% { transform: rotate(360deg) translateX(80px) rotate(-360deg) scale(0.85); opacity: 0.65; }
+      }
+
+      dialog {
+        width: 96%;
+        max-height: 92vh;
+      }
+      .modal-body { padding: 16px 14px 22px; }
+      .modal-top h2 { font-size: 1.15rem; }
+    }
+
+    /* Very small phones */
+    @media (max-width: 400px) {
+      .brand-sub { display: none; }
+      input[type="search"] { max-width: 130px; }
     }
   </style>
 </head>
@@ -549,7 +760,7 @@
       </div>
     </div>
     <div class="hud-controls">
-      <input type="search" id="search" placeholder="Search items, floors, skills..." />
+      <input type="search" id="search" placeholder="Search..." />
       <label class="hud-btn">
         Load JSON
         <input type="file" id="file-input" accept=".json,application/json" />
@@ -558,6 +769,19 @@
   </header>
 
   <nav id="list-nav"></nav>
+
+  <div id="loading-overlay">
+    <div class="whirl-container">
+      <div class="whirl-card">Link Start</div>
+      <div class="whirl-card">Races</div>
+      <div class="whirl-card">Traits</div>
+      <div class="whirl-card">Stats</div>
+      <div class="whirl-card">Weaponry</div>
+      <div class="whirl-card">Alchemy</div>
+      <div class="loading-text">Synchronizing with Cardinal System...</div>
+    </div>
+  </div>
+
   <div id="status">INITIALIZING LINK START... Loading <code>board.json</code></div>
   <main id="board"></main>
 
@@ -575,6 +799,7 @@
     };
 
     let boardData = null;
+    const isMobile = () => window.matchMedia("(max-width: 768px)").matches;
 
     function getColor(colorName) {
       if (!colorName) return "#475569";
@@ -628,7 +853,6 @@
       const cover = card.cover || {};
       const atts = card.attachments || [];
 
-      // 1. Explicit cover attachment with a real URL
       if (cover.idAttachment) {
         const match = atts.find(a => a.id === cover.idAttachment);
         if (match) {
@@ -640,17 +864,13 @@
         }
       }
 
-      // 2. First real image attachment
       const firstImg = atts.find(isImageAttachment);
       if (firstImg) {
         const url = getBestImageUrl(firstImg);
         if (url) return { type: "image", url };
       }
 
-      // 3. Color only (no image)
       if (cover.color) return { type: "color", color: getColor(cover.color) };
-
-      // No cover at all
       return null;
     }
 
@@ -665,13 +885,50 @@
       return map;
     }
 
+    // ===== CATEGORY SPLITTING LOGIC =====
+    function isSectionHeader(card, cover) {
+      const name = (card.name || "").trim();
+      const desc = (card.desc || "").trim();
+      const hasImage = cover && cover.type === "image";
+      const hasAttachments = (card.attachments || []).length > 0;
+      const hasLabels = (card.labels || []).length > 0;
+
+      // Pure divider cards
+      if (/^[-–—_]{2,}$/.test(name) || name === "---" || name === "—") {
+        return "divider";
+      }
+
+      // Section header: no image, very little content, short title
+      if (!hasImage && !hasAttachments && desc.length < 8 && name.length > 0 && name.length < 60) {
+        // Also treat cards that look like headers (all caps or start with special chars)
+        if (
+          name === name.toUpperCase() ||
+          name.startsWith("▶") ||
+          name.startsWith("★") ||
+          name.startsWith("◆") ||
+          name.startsWith("■") ||
+          /^\[.*\]$/.test(name)
+        ) {
+          return "header";
+        }
+        // Short plain title with almost no description → treat as header
+        if (desc.length === 0 && name.split(" ").length <= 5) {
+          return "header";
+        }
+      }
+
+      return false;
+    }
+
     function openCardModal(card, listName, checklists, cover) {
+      // Don't open modal for pure dividers
+      if (isSectionHeader(card, cover) === "divider") return;
+
       const modal = document.getElementById("card-modal");
       const heroWrap = document.getElementById("modal-hero-wrap");
       const content = document.getElementById("modal-content");
 
       heroWrap.innerHTML = "";
-      // Only show hero image if we actually have one
       if (cover && cover.type === "image" && cover.url) {
         const img = document.createElement("img");
         img.className = "modal-hero";
@@ -723,6 +980,10 @@
       modal.showModal();
     }
 
+    function showLoading(show) {
+      document.getElementById("loading-overlay").classList.toggle("visible", show);
+    }
+
     function renderBoard(filterText = "") {
       const boardEl = document.getElementById("board");
       const navEl = document.getElementById("list-nav");
@@ -749,8 +1010,9 @@
       boardEl.innerHTML = "";
       navEl.innerHTML = "";
 
+      let delay = 0;
+
       openLists.forEach(list => {
-        // Filter cards for this list
         const listCards = openCards.filter(c => {
           if (c.idList !== list.id) return false;
           if (!query) return true;
@@ -760,22 +1022,25 @@
           );
         });
 
-        // ★ KEY CHANGE: skip lists with zero matching cards when searching
         if (listCards.length === 0) return;
 
         const listId = "list-" + list.id;
 
-        // Nav pill
         const pill = document.createElement("button");
         pill.className = "nav-pill";
         pill.textContent = `${list.name} (${listCards.length})`;
         pill.onclick = () => {
           const target = document.getElementById(listId);
-          if (target) target.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              inline: isMobile() ? "nearest" : "start",
+              block: isMobile() ? "start" : "nearest"
+            });
+          }
         };
         navEl.appendChild(pill);
 
-        // List column
         const listEl = document.createElement("section");
         listEl.className = "list";
         listEl.id = listId;
@@ -790,32 +1055,42 @@
 
         listCards.forEach(card => {
           const cardEl = document.createElement("article");
-          cardEl.className = "card";
           const cover = findCardCover(card, actionsMap);
+          const sectionType = isSectionHeader(card, cover);
 
-          // ★ Only add image if we actually have a valid URL
+          if (sectionType === "divider") {
+            cardEl.className = "card section-divider";
+            cardEl.innerHTML = `<div class="card-inner"></div>`;
+            cardsContainer.appendChild(cardEl);
+            return;
+          }
+
+          if (sectionType === "header") {
+            cardEl.className = "card section-header";
+          } else {
+            cardEl.className = "card";
+          }
+
+          // Only real images
           if (cover && cover.type === "image" && cover.url) {
             const img = document.createElement("img");
             img.className = "card-cover-img";
             img.src = cover.url;
             img.loading = "lazy";
             img.alt = "";
-            img.onerror = () => img.remove(); // just remove it if it fails
+            img.onerror = () => img.remove();
             cardEl.appendChild(img);
-          }
-          // Color bar only when there is a real color cover (no empty white box)
-          else if (cover && cover.type === "color") {
+          } else if (cover && cover.type === "color" && sectionType !== "header") {
             const bar = document.createElement("div");
             bar.className = "card-cover-color";
             bar.style.background = cover.color;
             cardEl.appendChild(bar);
           }
-          // otherwise → no cover element at all
 
           const inner = document.createElement("div");
           inner.className = "card-inner";
 
-          if (card.labels && card.labels.length) {
+          if (card.labels && card.labels.length && sectionType !== "header") {
             const lblWrap = document.createElement("div");
             lblWrap.className = "labels";
             card.labels.forEach(lbl => {
@@ -834,51 +1109,62 @@
           inner.appendChild(title);
 
           const hasDesc = card.desc && card.desc.trim().length > 0;
-          if (hasDesc) {
+          if (hasDesc && sectionType !== "header") {
             const snip = document.createElement("div");
             snip.className = "card-snippet";
             snip.textContent = card.desc.replace(/[#*`_\[\]]/g, "").trim();
             inner.appendChild(snip);
           }
 
-          const cardChecklists = (card.idChecklists || [])
-            .map(id => checklistsById[id])
-            .filter(Boolean);
+          if (sectionType !== "header") {
+            const cardChecklists = (card.idChecklists || [])
+              .map(id => checklistsById[id])
+              .filter(Boolean);
 
-          let totalItems = 0, doneItems = 0;
-          cardChecklists.forEach(cl =>
-            (cl.checkItems || []).forEach(i => {
-              totalItems++;
-              if (i.state === "complete") doneItems++;
-            })
-          );
+            let totalItems = 0, doneItems = 0;
+            cardChecklists.forEach(cl =>
+              (cl.checkItems || []).forEach(i => {
+                totalItems++;
+                if (i.state === "complete") doneItems++;
+              })
+            );
 
-          const badges = [];
-          if (hasDesc) badges.push("◈ INTEL");
-          if (totalItems > 0) badges.push(`☑ ${doneItems}/${totalItems}`);
-          if (card.attachments && card.attachments.length)
-            badges.push(`❖ ${card.attachments.length}`);
+            const badges = [];
+            if (hasDesc) badges.push("◈ INTEL");
+            if (totalItems > 0) badges.push(`☑ ${doneItems}/${totalItems}`);
+            if (card.attachments && card.attachments.length)
+              badges.push(`❖ ${card.attachments.length}`);
 
-          if (badges.length) {
-            const bWrap = document.createElement("div");
-            bWrap.className = "card-badges";
-            badges.forEach(b => {
-              const sp = document.createElement("span");
-              sp.textContent = b;
-              bWrap.appendChild(sp);
-            });
-            inner.appendChild(bWrap);
+            if (badges.length) {
+              const bWrap = document.createElement("div");
+              bWrap.className = "card-badges";
+              badges.forEach(b => {
+                const sp = document.createElement("span");
+                sp.textContent = b;
+                bWrap.appendChild(sp);
+              });
+              inner.appendChild(bWrap);
+            }
           }
 
           cardEl.appendChild(inner);
-          cardEl.addEventListener("click", () =>
-            openCardModal(card, list.name, cardChecklists, cover)
-          );
+
+          if (sectionType !== "header" && sectionType !== "divider") {
+            cardEl.addEventListener("click", () =>
+              openCardModal(card, list.name, 
+                (card.idChecklists || []).map(id => checklistsById[id]).filter(Boolean), 
+                cover)
+            );
+          }
+
           cardsContainer.appendChild(cardEl);
         });
 
         listEl.appendChild(cardsContainer);
         boardEl.appendChild(listEl);
+
+        setTimeout(() => listEl.classList.add("settled"), 70 + delay);
+        delay += 55;
       });
     }
 
@@ -891,12 +1177,17 @@
     document.getElementById("file-input").addEventListener("change", e => {
       const file = e.target.files[0];
       if (!file) return;
+      showLoading(true);
       const reader = new FileReader();
       reader.onload = ev => {
         try {
           boardData = JSON.parse(ev.target.result);
-          renderBoard();
+          setTimeout(() => {
+            showLoading(false);
+            renderBoard();
+          }, 550);
         } catch (err) {
+          showLoading(false);
           document.getElementById("status").style.display = "block";
           document.getElementById("status").textContent = "Failed to parse JSON: " + err.message;
         }
@@ -904,12 +1195,13 @@
       reader.readAsText(file);
     });
 
-    // Close modal on backdrop
+    // Close modal
     document.getElementById("card-modal").addEventListener("click", e => {
       if (e.target === e.currentTarget) e.currentTarget.close();
     });
 
-    // Auto-load
+    // Auto load
+    showLoading(true);
     fetch("board.json")
       .then(r => {
         if (!r.ok) throw new Error("not found");
@@ -917,9 +1209,13 @@
       })
       .then(data => {
         boardData = data;
-        renderBoard();
+        setTimeout(() => {
+          showLoading(false);
+          renderBoard();
+        }, 650);
       })
       .catch(() => {
+        showLoading(false);
         document.getElementById("status").innerHTML =
           `Ready. Click <strong>Load JSON</strong> to open a Trello export.`;
       });
