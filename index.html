@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trello Board Viewer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --list-bg: #1e293b;
+      --card-bg: #334155;
+      --card-hover: #3e4c63;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 14px 20px;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input[type="search"] {
+      background: var(--list-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      width: 220px;
+    }
+
+    input[type="search"]:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .file-btn {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .file-btn input { display: none; }
+
+    #status {
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    #board {
+      flex: 1;
+      display: flex;
+      gap: 16px;
+      padding: 16px 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      align-items: flex-start;
+    }
+
+    .list {
+      background: var(--list-bg);
+      border-radius: 10px;
+      width: 300px;
+      min-width: 300px;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+    }
+
+    .list-header {
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .list-count {
+      background: rgba(255,255,255,0.1);
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cards {
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border: 1px solid transparent;
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    .labels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: #fff;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.4);
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .card-badges {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    dialog {
+      margin: auto;
+      background: var(--list-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 650px;
+      width: 92%;
+      max-height: 85vh;
+      padding: 0;
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      max-height: 85vh;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .modal-list-name {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-desc {
+      background: rgba(15, 23, 42, 0.5);
+      padding: 12px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .checklist {
+      margin-top: 14px;
+      background: rgba(15, 23, 42, 0.4);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .checklist h4 {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .check-item {
+      display: flex;
+      gap: 8px;
+      font-size: 0.88rem;
+      padding: 4px 0;
+      color: var(--text);
+    }
+
+    .check-item.done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="board-title">Trello Board Viewer</h1>
+    <div class="controls">
+      <input type="search" id="search" placeholder="Filter cards..." />
+      <label class="file-btn">
+        Load JSON File
+        <input type="file" id="file-input" accept=".json,application/json" />
+      </label>
+    </div>
+  </header>
+
+  <div id="status">Looking for <code>board.json</code>...</div>
+  <main id="board"></main>
+
+  <dialog id="card-modal">
+    <div class="modal-body" id="modal-content"></div>
+  </dialog>
+  <script>
+    const LABEL_COLORS = {
+      green: "#16a34a", yellow: "#ca8a04", orange: "#ea580c",
+      red: "#dc2626", purple: "#9333ea", blue: "#2563eb",
+      sky: "#0284c7", lime: "#65a30d", pink: "#db2777",
+      black: "#475569"
+    };
+
+    let boardData = null;
+
+    function getColor(colorName) {
+      if (!colorName) return "#475569";
+      const base = colorName.replace(/_(dark|light)$/, "");
+      return LABEL_COLORS[base] || "#475569";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderBoard(filterText = "") {
+      const boardEl = document.getElementById("board");
+      const statusEl = document.getElementById("status");
+      const titleEl = document.getElementById("board-title");
+
+      if (!boardData) return;
+      statusEl.style.display = "none";
+      titleEl.textContent = boardData.name || "Trello Board";
+      document.title = boardData.name || "Trello Board";
+
+      const query = filterText.trim().toLowerCase();
+      const openLists = (boardData.lists || [])
+        .filter(l => !l.closed)
+        .sort((a, b) => a.pos - b.pos);
+
+      const openCards = (boardData.cards || [])
+        .filter(c => !c.closed)
+        .sort((a, b) => a.pos - b.pos);
+
+      const checklistsById = Object.fromEntries(
+        (boardData.checklists || []).map(cl => [cl.id, cl])
+      );
+
+      boardEl.innerHTML = "";
+
+      openLists.forEach(list => {
+        const listCards = openCards.filter(c => {
+          if (c.idList !== list.id) return false;
+          if (!query) return true;
+          return (
+            c.name.toLowerCase().includes(query) ||
+            (c.desc && c.desc.toLowerCase().includes(query))
+          );
+        });
+
+        const listEl = document.createElement("section");
+        listEl.className = "list";
+        listEl.innerHTML = `
+          <div class="list-header">
+            <span>${escapeHtml(list.name)}</span>
+            <span class="list-count">${listCards.length}</span>
+          </div>
+          <div class="cards"></div>
+        `;
+
+        const cardsContainer = listEl.querySelector(".cards");
+
+        listCards.forEach(card => {
+          const cardEl = document.createElement("article");
+          cardEl.className = "card";
+
+          const labelsHtml = (card.labels || [])
+            .map(lbl => `<span class="label" style="background:${getColor(lbl.color)}">${escapeHtml(lbl.name || lbl.color || "")}</span>`)
+            .join("");
+
+          const hasDesc = card.desc && card.desc.trim().length > 0;
+          const cardChecklists = (card.idChecklists || []).map(id => checklistsById[id]).filter(Boolean);
+          let totalItems = 0, doneItems = 0;
+          cardChecklists.forEach(cl => {
+            (cl.checkItems || []).forEach(item => {
+              totalItems++;
+              if (item.state === "complete") doneItems++;
+            });
+          });
+
+          const badges = [];
+          if (hasDesc) badges.push("📝 Description");
+          if (totalItems > 0) badges.push(`☑️ ${doneItems}/${totalItems}`);
+          if (card.attachments && card.attachments.length) badges.push(`📎 ${card.attachments.length}`);
+
+          cardEl.innerHTML = `
+            ${labelsHtml ? `<div class="labels">${labelsHtml}</div>` : ""}
+            <div class="card-title">${escapeHtml(card.name)}</div>
+            ${badges.length ? `<div class="card-badges">${badges.map(b => `<span>${b}</span>`).join("")}</div>` : ""}
+          `;
+
+          cardEl.addEventListener("click", () => openCardModal(card, list.name, cardChecklists));
+          cardsContainer.appendChild(cardEl);
+        });
+
+        boardEl.appendChild(listEl);
+      });
+    }
+
+    function openCardModal(card, listName, checklists) {
+      const modal = document.getElementById("card-modal");
+      const content = document.getElementById("modal-content");
+
+      const labelsHtml = (card.labels || [])
+        .map(lbl => `<span class="label" style="background:${getColor(lbl.color)}">${escapeHtml(lbl.name || lbl.color || "")}</span>`)
+        .join("");
+
+      const checklistsHtml = checklists.map(cl => {
+        const items = (cl.checkItems || [])
+          .sort((a, b) => a.pos - b.pos)
+          .map(item => `
+            <div class="check-item ${item.state === "complete" ? "done" : ""}">
+              <span>${item.state === "complete" ? "☑️" : "⬜"}</span>
+              <span>${escapeHtml(item.name)}</span>
+            </div>
+          `).join("");
+
+        return `
+          <div class="checklist">
+            <h4>${escapeHtml(cl.name)}</h4>
+            ${items}
+          </div>
+        `;
+      }).join("");
+
+      content.innerHTML = `
+        <div class="modal-top">
+          <h2>${escapeHtml(card.name)}</h2>
+          <button class="close-btn" id="close-modal">Close</button>
+        </div>
+        <div class="modal-list-name">In list: <strong>${escapeHtml(listName)}</strong></div>
+        ${labelsHtml ? `<div class="labels" style="margin-bottom:12px;">${labelsHtml}</div>` : ""}
+        <div class="modal-desc">${card.desc ? escapeHtml(card.desc) : "No description."}</div>
+        ${checklistsHtml}
+      `;
+
+      document.getElementById("close-modal").onclick = () => modal.close();
+      modal.showModal();
+    }
+
+    document.getElementById("search").addEventListener("input", e => {
+      renderBoard(e.target.value);
+    });
+
+    document.getElementById("file-input").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = evt => {
+        try {
+          boardData = JSON.parse(evt.target.result);
+          renderBoard(document.getElementById("search").value);
+        } catch (err) {
+          alert("Invalid JSON file: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("card-modal").addEventListener("click", e => {
+      if (e.target.id === "card-modal") e.target.close();
+    });
+
+    fetch("./board.json")
+      .then(res => {
+        if (!res.ok) throw new Error("board.json not found");
+        return res.json();
+      })
+      .then(data => {
+        boardData = data;
+        renderBoard();
+      })
+      .catch(() => {
+        document.getElementById("status").innerHTML =
+          `Place a <code>board.json</code> file next to <code>index.html</code> on GitHub Pages, or click <strong>Load JSON File</strong> above.`;
+      });
+  </script>
+</body>
+</html>
