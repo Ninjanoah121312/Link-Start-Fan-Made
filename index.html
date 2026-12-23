@@ -3,48 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trello Board Viewer</title>
+  <title>Link Start // Aincrad Database</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --list-bg: #1e293b;
-      --card-bg: #334155;
-      --card-hover: #3e4c63;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #475569;
+      --bg-deep: #060b14;
+      --glass-panel: rgba(13, 23, 42, 0.80);
+      --glass-card: rgba(23, 37, 64, 0.88);
+      --glass-card-hover: rgba(33, 53, 90, 0.96);
+      --sao-cyan: #38bdf8;
+      --sao-cyan-glow: rgba(56, 189, 248, 0.35);
+      --sao-emerald: #10b981;
+      --text-main: #f1f5f9;
+      --text-dim: #94a3b8;
+      --border-hud: rgba(56, 189, 248, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-deep);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text-main);
       height: 100vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      position: relative;
     }
 
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(14, 116, 144, 0.18), rgba(6, 11, 20, 0.88) 80%),
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 9px; }
+    ::-webkit-scrollbar-track { background: rgba(6, 11, 20, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--sao-cyan); }
+
     header {
-      padding: 14px 20px;
-      background: rgba(15, 23, 42, 0.9);
-      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 10;
+      padding: 12px 24px;
+      background: rgba(8, 15, 29, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hud);
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
       justify-content: space-between;
     }
 
-    header h1 {
-      font-size: 1.2rem;
-      font-weight: 700;
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
-    .controls {
+    .sao-diamond {
+      width: 32px;
+      height: 32px;
+      border: 2px solid var(--sao-cyan);
+      transform: rotate(45deg);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 14px var(--sao-cyan-glow);
+      flex-shrink: 0;
+    }
+
+    .sao-diamond::after {
+      content: "";
+      width: 13px;
+      height: 13px;
+      background: var(--sao-cyan);
+    }
+
+    .brand-text h1 {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 12px var(--sao-cyan-glow);
+    }
+
+    .brand-sub {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sao-cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sao-emerald);
+      box-shadow: 0 0 8px var(--sao-emerald);
+    }
+
+    .hud-controls {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -52,75 +131,152 @@
     }
 
     input[type="search"] {
-      background: var(--list-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      width: 220px;
+      font-family: 'Exo 2', sans-serif;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-hud);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      width: 240px;
+      transition: all 0.2s;
     }
 
     input[type="search"]:focus {
-      outline: 2px solid var(--accent);
-      border-color: transparent;
+      outline: none;
+      border-color: var(--sao-cyan);
+      box-shadow: 0 0 14px var(--sao-cyan-glow);
+      width: 275px;
     }
 
-    .file-btn {
-      background: var(--accent);
-      color: #0f172a;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 6px;
+    .hud-btn {
+      font-family: 'Exo 2', sans-serif;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(14, 165, 233, 0.35));
+      border: 1px solid var(--sao-cyan);
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 4px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .file-btn input { display: none; }
+    .hud-btn:hover {
+      background: var(--sao-cyan);
+      color: #060b14;
+      box-shadow: 0 0 16px var(--sao-cyan-glow);
+    }
 
+    .hud-btn input { display: none; }
+
+    #list-nav {
+      position: relative;
+      z-index: 9;
+      display: flex;
+      gap: 8px;
+      padding: 8px 24px;
+      background: rgba(8, 15, 29, 0.65);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .nav-pill {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 3px;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--sao-cyan);
+      color: #fff;
+    }
     #status {
-      padding: 20px;
+      position: relative;
+      z-index: 5;
+      margin: auto;
+      padding: 28px 36px;
+      background: var(--glass-panel);
+      border: 1px solid var(--sao-cyan);
+      box-shadow: 0 0 30px var(--sao-cyan-glow);
+      border-radius: 6px;
       text-align: center;
-      color: var(--muted);
+      max-width: 480px;
+      font-family: 'Exo 2', sans-serif;
     }
 
     #board {
+      position: relative;
+      z-index: 5;
       flex: 1;
       display: flex;
-      gap: 16px;
-      padding: 16px 20px;
+      gap: 18px;
+      padding: 18px 24px;
       overflow-x: auto;
       overflow-y: hidden;
       align-items: flex-start;
     }
 
     .list {
-      background: var(--list-bg);
-      border-radius: 10px;
-      width: 300px;
-      min-width: 300px;
+      background: var(--glass-panel);
+      backdrop-filter: blur(12px);
+      border-radius: 6px;
+      width: 315px;
+      min-width: 315px;
       max-height: 100%;
       display: flex;
       flex-direction: column;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-hud);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .list::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sao-cyan), transparent);
+      border-radius: 6px 6px 0 0;
     }
 
     .list-header {
-      padding: 12px 14px;
+      padding: 13px 15px;
+      font-family: 'Exo 2', sans-serif;
       font-weight: 700;
       font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+      color: #fff;
     }
 
     .list-count {
-      background: rgba(255,255,255,0.1);
-      color: var(--muted);
-      font-size: 0.75rem;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--sao-cyan);
+      font-size: 0.74rem;
+      font-weight: 700;
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: 3px;
     }
 
     .cards {
@@ -128,119 +284,250 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .card {
-      background: var(--card-bg);
-      padding: 10px 12px;
-      border-radius: 8px;
+      background: var(--glass-card);
+      border-radius: 5px;
+      overflow: hidden;
       cursor: pointer;
-      transition: background 0.15s;
-      border: 1px solid transparent;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .card:hover {
-      background: var(--card-hover);
-      border-color: var(--accent);
+      background: var(--glass-card-hover);
+      border-color: var(--sao-cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 12px rgba(56, 189, 248, 0.2);
+    }
+
+    .card-cover-img {
+      width: 100%;
+      max-height: 155px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0b1324;
+    }
+
+    .card-cover-color {
+      height: 28px;
+      width: 100%;
+    }
+
+    .card-inner {
+      padding: 11px 13px;
     }
 
     .labels {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
-      margin-bottom: 6px;
+      gap: 5px;
+      margin-bottom: 7px;
     }
 
     .label {
-      font-size: 0.7rem;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.68rem;
       font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       padding: 2px 7px;
-      border-radius: 4px;
+      border-radius: 3px;
       color: #fff;
-      text-shadow: 0 1px 1px rgba(0,0,0,0.4);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
     }
 
     .card-title {
-      font-size: 0.92rem;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
       line-height: 1.35;
+      color: #f8fafc;
       word-break: break-word;
+    }
+
+    .card-snippet {
+      margin-top: 5px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
     }
 
     .card-badges {
       display: flex;
-      gap: 10px;
-      margin-top: 8px;
-      font-size: 0.75rem;
-      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 9px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.73rem;
+      color: var(--sao-cyan);
     }
 
     dialog {
       margin: auto;
-      background: var(--list-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      max-width: 650px;
-      width: 92%;
-      max-height: 85vh;
+      background: rgba(11, 19, 36, 0.96);
+      backdrop-filter: blur(18px);
+      color: var(--text-main);
+      border: 1px solid var(--sao-cyan);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85), 0 0 20px var(--sao-cyan-glow);
+      border-radius: 6px;
+      max-width: 760px;
+      width: 94%;
+      max-height: 88vh;
       padding: 0;
     }
 
     dialog::backdrop {
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(3, 7, 15, 0.82);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-hero {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border-hud);
     }
 
     .modal-body {
-      padding: 20px;
+      padding: 22px 26px;
       overflow-y: auto;
-      max-height: 85vh;
+      max-height: 88vh;
     }
 
     .modal-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .modal-top h2 {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
     }
 
     .close-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 6px;
-      padding: 4px 10px;
+      font-family: 'Exo 2', sans-serif;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      font-weight: 700;
+      border-radius: 4px;
+      padding: 5px 12px;
       cursor: pointer;
+      text-transform: uppercase;
+      font-size: 0.75rem;
     }
 
-    .modal-list-name {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .close-btn:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .modal-meta {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.82rem;
+      color: var(--sao-cyan);
       margin-bottom: 14px;
+      letter-spacing: 0.04em;
     }
 
     .modal-desc {
-      background: rgba(15, 23, 42, 0.5);
-      padding: 12px;
-      border-radius: 8px;
-      white-space: pre-wrap;
-      line-height: 1.5;
-      font-size: 0.92rem;
-      margin-bottom: 16px;
+      background: rgba(6, 11, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 15px 18px;
+      border-radius: 5px;
+      line-height: 1.6;
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+      word-break: break-word;
+    }
+
+    .modal-desc h1, .modal-desc h2, .modal-desc h3 {
+      font-family: 'Exo 2', sans-serif;
+      color: var(--sao-cyan);
+      margin: 10px 0 6px;
+    }
+
+    .modal-desc ul {
+      padding-left: 20px;
+      margin: 6px 0;
+    }
+
+    .modal-desc a {
+      color: var(--sao-cyan);
+      text-decoration: underline;
+    }
+
+    .modal-desc code {
+      background: rgba(56, 189, 248, 0.15);
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+
+    .attachments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .att-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-hud);
+      border-radius: 5px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .att-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      background: #060b14;
+    }
+
+    .att-name {
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .checklist {
-      margin-top: 14px;
-      background: rgba(15, 23, 42, 0.4);
-      padding: 12px;
-      border-radius: 8px;
+      margin-top: 16px;
+      background: rgba(6, 11, 20, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 14px;
+      border-radius: 5px;
     }
 
     .checklist h4 {
+      font-family: 'Exo 2', sans-serif;
       margin-bottom: 8px;
       font-size: 0.9rem;
-      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sao-cyan);
     }
 
     .check-item {
@@ -248,39 +535,49 @@
       gap: 8px;
       font-size: 0.88rem;
       padding: 4px 0;
-      color: var(--text);
     }
 
     .check-item.done {
       text-decoration: line-through;
-      color: var(--muted);
+      color: var(--text-dim);
     }
   </style>
 </head>
 <body>
   <header>
-    <h1 id="board-title">Trello Board Viewer</h1>
-    <div class="controls">
-      <input type="search" id="search" placeholder="Filter cards..." />
-      <label class="file-btn">
-        Load JSON File
+    <div class="hud-brand">
+      <div class="sao-diamond"></div>
+      <div class="brand-text">
+        <h1 id="board-title">Link Start [Fan Made]</h1>
+        <div class="brand-sub">
+          <span class="status-dot"></span>
+          <span>CARDINAL SYSTEM // DATABASE ONLINE</span>
+        </div>
+      </div>
+    </div>
+    <div class="hud-controls">
+      <input type="search" id="search" placeholder="Search items, floors, skills..." />
+      <label class="hud-btn">
+        Load JSON
         <input type="file" id="file-input" accept=".json,application/json" />
       </label>
     </div>
   </header>
 
-  <div id="status">Looking for <code>board.json</code>...</div>
+  <nav id="list-nav"></nav>
+  <div id="status">INITIALIZING LINK START... Loading <code>board.json</code></div>
   <main id="board"></main>
 
   <dialog id="card-modal">
+    <div id="modal-hero-wrap"></div>
     <div class="modal-body" id="modal-content"></div>
   </dialog>
   <script>
     const LABEL_COLORS = {
-      green: "#16a34a", yellow: "#ca8a04", orange: "#ea580c",
-      red: "#dc2626", purple: "#9333ea", blue: "#2563eb",
-      sky: "#0284c7", lime: "#65a30d", pink: "#db2777",
-      black: "#475569"
+      green: "#10b981", yellow: "#eab308", orange: "#f97316",
+      red: "#ef4444", purple: "#a855f7", blue: "#3b82f6",
+      sky: "#06b6d4", lime: "#84cc16", pink: "#ec4899",
+      black: "#64748b"
     };
 
     let boardData = null;
@@ -292,174 +589,410 @@
     }
 
     function escapeHtml(str) {
-      return String(str)
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
+    function renderMarkdown(md) {
+      if (!md) return "";
+      let html = escapeHtml(md);
+      html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+      html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+      html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
+      html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+      html = html.replace(/^(?:-|\*) (.+)$/gm, "<li>$1</li>");
+      html = html.replace(/(<li>.*<\/li>\n?)+/g, m => "<ul>" + m + "</ul>");
+      html = html.replace(/\n/g, "<br>");
+      html = html.replace(/<\/ul><br>/g, "</ul>");
+      html = html.replace(/<\/h([123])><br>/g, "</h$1>");
+      return html;
+    }
+
+    function getBestImageUrl(att) {
+      if (!att) return null;
+      if (att.previews && att.previews.length) {
+        const sorted = [...att.previews].sort((a, b) => (b.width || 0) - (a.width || 0));
+        const medium = sorted.find(p => p.width <= 960) || sorted[0];
+        if (medium && medium.url) return medium.url;
+      }
+      return att.url || null;
+    }
+
+    function isImageAttachment(att) {
+      if (!att) return false;
+      if (att.mimeType && att.mimeType.startsWith("image/")) return true;
+      return /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(att.url || att.name || "");
+    }
+
+    function findCardCover(card, actionsMap) {
+      const cover = card.cover || {};
+      const atts = card.attachments || [];
+      if (cover.idAttachment) {
+        const match = atts.find(a => a.id === cover.idAttachment);
+        if (match) return { type: "image", url: getBestImageUrl(match) };
+        if (actionsMap[cover.idAttachment]) return { type: "image", url: actionsMap[cover.idAttachment] };
+      }
+      const firstImg = atts.find(isImageAttachment);
+      if (firstImg) return { type: "image", url: getBestImageUrl(firstImg) };
+      if (cover.color) return { type: "color", color: getColor(cover.color) };
+      return null;
+    }
+
+    function buildAttachmentFallbackMap(data) {
+      const map = {};
+      (data.actions || []).forEach(act => {
+        const att = act.data && act.data.attachment;
+        if (att && att.id) map[att.id] = att.previewUrl2x || att.previewUrl || att.url;
+      });
+      return map;
+    }
+
     function renderBoard(filterText = "") {
       const boardEl = document.getElementById("board");
+      const navEl = document.getElementById("list-nav");
       const statusEl = document.getElementById("status");
       const titleEl = document.getElementById("board-title");
 
       if (!boardData) return;
       statusEl.style.display = "none";
-      titleEl.textContent = boardData.name || "Trello Board";
-      document.title = boardData.name || "Trello Board";
+      if (boardData.prefs && boardData.prefs.backgroundImage) {
+        document.body.style.backgroundImage = 'url("' + boardData.prefs.backgroundImage + '")';
+      }
+
+      const boardName = boardData.name || "Link Start [Fan Made]";
+      titleEl.textContent = boardName;
+      document.title = boardName + " // Cardinal Database";
 
       const query = filterText.trim().toLowerCase();
-      const openLists = (boardData.lists || [])
-        .filter(l => !l.closed)
-        .sort((a, b) => a.pos - b.pos);
-
-      const openCards = (boardData.cards || [])
-        .filter(c => !c.closed)
-        .sort((a, b) => a.pos - b.pos);
-
-      const checklistsById = Object.fromEntries(
-        (boardData.checklists || []).map(cl => [cl.id, cl])
-      );
+      const openLists = (boardData.lists || []).filter(l => !l.closed).sort((a, b) => a.pos - b.pos);
+      const openCards = (boardData.cards || []).filter(c => !c.closed).sort((a, b) => a.pos - b.pos);
+      const checklistsById = Object.fromEntries((boardData.checklists || []).map(cl => [cl.id, cl]));
+      const actionsMap = buildAttachmentFallbackMap(boardData);
 
       boardEl.innerHTML = "";
+      navEl.innerHTML = "";
 
       openLists.forEach(list => {
         const listCards = openCards.filter(c => {
           if (c.idList !== list.id) return false;
           if (!query) return true;
-          return (
-            c.name.toLowerCase().includes(query) ||
-            (c.desc && c.desc.toLowerCase().includes(query))
-          );
+          return c.name.toLowerCase().includes(query) || (c.desc && c.desc.toLowerCase().includes(query));
         });
+
+        const listId = "list-" + list.id;
+        const pill = document.createElement("button");
+        pill.className = "nav-pill";
+        pill.textContent = list.name + " (" + listCards.length + ")";
+        pill.onclick = () => {
+          const target = document.getElementById(listId);
+          if (target) target.scrollIntoView({ behavior: "smooth", inline: "start" });
+        };
+        navEl.appendChild(pill);
 
         const listEl = document.createElement("section");
         listEl.className = "list";
-        listEl.innerHTML = `
-          <div class="list-header">
-            <span>${escapeHtml(list.name)}</span>
-            <span class="list-count">${listCards.length}</span>
-          </div>
-          <div class="cards"></div>
-        `;
+        listEl.id = listId;
 
-        const cardsContainer = listEl.querySelector(".cards");
+        const header = document.createElement("div");
+        header.className = "list-header";
+        header.innerHTML = "<span>" + escapeHtml(list.name) + "</span><span class='list-count'>" + listCards.length + "</span>";
+        listEl.appendChild(header);
+
+        const cardsContainer = document.createElement("div");
+        cardsContainer.className = "cards";
 
         listCards.forEach(card => {
           const cardEl = document.createElement("article");
           cardEl.className = "card";
+          const cover = findCardCover(card, actionsMap);
 
-          const labelsHtml = (card.labels || [])
-            .map(lbl => `<span class="label" style="background:${getColor(lbl.color)}">${escapeHtml(lbl.name || lbl.color || "")}</span>`)
-            .join("");
+          if (cover && cover.type === "image" && cover.url) {
+            const img = document.createElement("img");
+            img.className = "card-cover-img";
+            img.src = cover.url;
+            img.loading = "lazy";
+            img.onerror = () => { img.style.display = "none"; };
+            cardEl.appendChild(img);
+          } else if (cover && cover.type === "color") {
+            const bar = document.createElement("div");
+            bar.className = "card-cover-color";
+            bar.style.background = cover.color;
+            cardEl.appendChild(bar);
+          }
+
+          const inner = document.createElement("div");
+          inner.className = "card-inner";
+
+          if (card.labels && card.labels.length) {
+            const lblWrap = document.createElement("div");
+            lblWrap.className = "labels";
+            card.labels.forEach(lbl => {
+              const s = document.createElement("span");
+              s.className = "label";
+              s.style.background = getColor(lbl.color);
+              s.textContent = lbl.name || lbl.color || "";
+              lblWrap.appendChild(s);
+            });
+            inner.appendChild(lblWrap);
+          }
+
+          const title = document.createElement("div");
+          title.className = "card-title";
+          title.textContent = card.name;
+          inner.appendChild(title);
 
           const hasDesc = card.desc && card.desc.trim().length > 0;
+          if (hasDesc) {
+            const snip = document.createElement("div");
+            snip.className = "card-snippet";
+            snip.textContent = card.desc.replace(/[#*`_\[\]]/g, "").trim();
+            inner.appendChild(snip);
+          }
+
           const cardChecklists = (card.idChecklists || []).map(id => checklistsById[id]).filter(Boolean);
           let totalItems = 0, doneItems = 0;
-          cardChecklists.forEach(cl => {
-            (cl.checkItems || []).forEach(item => {
-              totalItems++;
-              if (item.state === "complete") doneItems++;
-            });
-          });
+          cardChecklists.forEach(cl => (cl.checkItems || []).forEach(i => { totalItems++; if (i.state === "complete") doneItems++; }));
 
           const badges = [];
-          if (hasDesc) badges.push("📝 Description");
-          if (totalItems > 0) badges.push(`☑️ ${doneItems}/${totalItems}`);
-          if (card.attachments && card.attachments.length) badges.push(`📎 ${card.attachments.length}`);
+          if (hasDesc) badges.push("◈ INTEL");
+          if (totalItems > 0) badges.push("☑ " + doneItems + "/" + totalItems);
+          if (card.attachments && card.attachments.length) badges.push("❖ " + card.attachments.length + " IMG");
 
-          cardEl.innerHTML = `
-            ${labelsHtml ? `<div class="labels">${labelsHtml}</div>` : ""}
-            <div class="card-title">${escapeHtml(card.name)}</div>
-            ${badges.length ? `<div class="card-badges">${badges.map(b => `<span>${b}</span>`).join("")}</div>` : ""}
-          `;
+          if (badges.length) {
+            const bWrap = document.createElement("div");
+            bWrap.className = "card-badges";
+            badges.forEach(b => {
+              const sp = document.createElement("span");
+              sp.textContent = b;
+              bWrap.appendChild(sp);
+            });
+            inner.appendChild(bWrap);
+          }
 
-          cardEl.addEventListener("click", () => openCardModal(card, list.name, cardChecklists));
+          cardEl.appendChild(inner);
+          cardEl.addEventListener("click", () => openCardModal(card, list.name, cardChecklists, cover));
           cardsContainer.appendChild(cardEl);
         });
 
+        listEl.appendChild(cardsContainer);
         boardEl.appendChild(listEl);
       });
     }
+  <script>
+    const LABEL_COLORS = {
+      green: "#10b981", yellow: "#eab308", orange: "#f97316",
+      red: "#ef4444", purple: "#a855f7", blue: "#3b82f6",
+      sky: "#06b6d4", lime: "#84cc16", pink: "#ec4899",
+      black: "#64748b"
+    };
 
-    function openCardModal(card, listName, checklists) {
-      const modal = document.getElementById("card-modal");
-      const content = document.getElementById("modal-content");
+    let boardData = null;
 
-      const labelsHtml = (card.labels || [])
-        .map(lbl => `<span class="label" style="background:${getColor(lbl.color)}">${escapeHtml(lbl.name || lbl.color || "")}</span>`)
-        .join("");
-
-      const checklistsHtml = checklists.map(cl => {
-        const items = (cl.checkItems || [])
-          .sort((a, b) => a.pos - b.pos)
-          .map(item => `
-            <div class="check-item ${item.state === "complete" ? "done" : ""}">
-              <span>${item.state === "complete" ? "☑️" : "⬜"}</span>
-              <span>${escapeHtml(item.name)}</span>
-            </div>
-          `).join("");
-
-        return `
-          <div class="checklist">
-            <h4>${escapeHtml(cl.name)}</h4>
-            ${items}
-          </div>
-        `;
-      }).join("");
-
-      content.innerHTML = `
-        <div class="modal-top">
-          <h2>${escapeHtml(card.name)}</h2>
-          <button class="close-btn" id="close-modal">Close</button>
-        </div>
-        <div class="modal-list-name">In list: <strong>${escapeHtml(listName)}</strong></div>
-        ${labelsHtml ? `<div class="labels" style="margin-bottom:12px;">${labelsHtml}</div>` : ""}
-        <div class="modal-desc">${card.desc ? escapeHtml(card.desc) : "No description."}</div>
-        ${checklistsHtml}
-      `;
-
-      document.getElementById("close-modal").onclick = () => modal.close();
-      modal.showModal();
+    function getColor(colorName) {
+      if (!colorName) return "#475569";
+      const base = colorName.replace(/_(dark|light)$/, "");
+      return LABEL_COLORS[base] || "#475569";
     }
 
-    document.getElementById("search").addEventListener("input", e => {
-      renderBoard(e.target.value);
-    });
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-    document.getElementById("file-input").addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = evt => {
-        try {
-          boardData = JSON.parse(evt.target.result);
-          renderBoard(document.getElementById("search").value);
-        } catch (err) {
-          alert("Invalid JSON file: " + err.message);
-        }
-      };
-      reader.readAsText(file);
-    });
+    function renderMarkdown(md) {
+      if (!md) return "";
+      let html = escapeHtml(md);
+      html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+      html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+      html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
+      html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+      html = html.replace(/^(?:-|\*) (.+)$/gm, "<li>$1</li>");
+      html = html.replace(/(<li>.*<\/li>\n?)+/g, m => "<ul>" + m + "</ul>");
+      html = html.replace(/\n/g, "<br>");
+      html = html.replace(/<\/ul><br>/g, "</ul>");
+      html = html.replace(/<\/h([123])><br>/g, "</h$1>");
+      return html;
+    }
 
-    document.getElementById("card-modal").addEventListener("click", e => {
-      if (e.target.id === "card-modal") e.target.close();
-    });
+    function getBestImageUrl(att) {
+      if (!att) return null;
+      if (att.previews && att.previews.length) {
+        const sorted = [...att.previews].sort((a, b) => (b.width || 0) - (a.width || 0));
+        const medium = sorted.find(p => p.width <= 960) || sorted[0];
+        if (medium && medium.url) return medium.url;
+      }
+      return att.url || null;
+    }
 
-    fetch("./board.json")
-      .then(res => {
-        if (!res.ok) throw new Error("board.json not found");
-        return res.json();
-      })
-      .then(data => {
-        boardData = data;
-        renderBoard();
-      })
-      .catch(() => {
-        document.getElementById("status").innerHTML =
-          `Place a <code>board.json</code> file next to <code>index.html</code> on GitHub Pages, or click <strong>Load JSON File</strong> above.`;
+    function isImageAttachment(att) {
+      if (!att) return false;
+      if (att.mimeType && att.mimeType.startsWith("image/")) return true;
+      return /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(att.url || att.name || "");
+    }
+
+    function findCardCover(card, actionsMap) {
+      const cover = card.cover || {};
+      const atts = card.attachments || [];
+      if (cover.idAttachment) {
+        const match = atts.find(a => a.id === cover.idAttachment);
+        if (match) return { type: "image", url: getBestImageUrl(match) };
+        if (actionsMap[cover.idAttachment]) return { type: "image", url: actionsMap[cover.idAttachment] };
+      }
+      const firstImg = atts.find(isImageAttachment);
+      if (firstImg) return { type: "image", url: getBestImageUrl(firstImg) };
+      if (cover.color) return { type: "color", color: getColor(cover.color) };
+      return null;
+    }
+
+    function buildAttachmentFallbackMap(data) {
+      const map = {};
+      (data.actions || []).forEach(act => {
+        const att = act.data && act.data.attachment;
+        if (att && att.id) map[att.id] = att.previewUrl2x || att.previewUrl || att.url;
       });
-  </script>
-</body>
-</html>
+      return map;
+    }
+
+    function renderBoard(filterText = "") {
+      const boardEl = document.getElementById("board");
+      const navEl = document.getElementById("list-nav");
+      const statusEl = document.getElementById("status");
+      const titleEl = document.getElementById("board-title");
+
+      if (!boardData) return;
+      statusEl.style.display = "none";
+      if (boardData.prefs && boardData.prefs.backgroundImage) {
+        document.body.style.backgroundImage = 'url("' + boardData.prefs.backgroundImage + '")';
+      }
+
+      const boardName = boardData.name || "Link Start [Fan Made]";
+      titleEl.textContent = boardName;
+      document.title = boardName + " // Cardinal Database";
+
+      const query = filterText.trim().toLowerCase();
+      const openLists = (boardData.lists || []).filter(l => !l.closed).sort((a, b) => a.pos - b.pos);
+      const openCards = (boardData.cards || []).filter(c => !c.closed).sort((a, b) => a.pos - b.pos);
+      const checklistsById = Object.fromEntries((boardData.checklists || []).map(cl => [cl.id, cl]));
+      const actionsMap = buildAttachmentFallbackMap(boardData);
+
+      boardEl.innerHTML = "";
+      navEl.innerHTML = "";
+
+      openLists.forEach(list => {
+        const listCards = openCards.filter(c => {
+          if (c.idList !== list.id) return false;
+          if (!query) return true;
+          return c.name.toLowerCase().includes(query) || (c.desc && c.desc.toLowerCase().includes(query));
+        });
+
+        const listId = "list-" + list.id;
+        const pill = document.createElement("button");
+        pill.className = "nav-pill";
+        pill.textContent = list.name + " (" + listCards.length + ")";
+        pill.onclick = () => {
+          const target = document.getElementById(listId);
+          if (target) target.scrollIntoView({ behavior: "smooth", inline: "start" });
+        };
+        navEl.appendChild(pill);
+
+        const listEl = document.createElement("section");
+        listEl.className = "list";
+        listEl.id = listId;
+
+        const header = document.createElement("div");
+        header.className = "list-header";
+        header.innerHTML = "<span>" + escapeHtml(list.name) + "</span><span class='list-count'>" + listCards.length + "</span>";
+        listEl.appendChild(header);
+
+        const cardsContainer = document.createElement("div");
+        cardsContainer.className = "cards";
+
+        listCards.forEach(card => {
+          const cardEl = document.createElement("article");
+          cardEl.className = "card";
+          const cover = findCardCover(card, actionsMap);
+
+          if (cover && cover.type === "image" && cover.url) {
+            const img = document.createElement("img");
+            img.className = "card-cover-img";
+            img.src = cover.url;
+            img.loading = "lazy";
+            img.onerror = () => { img.style.display = "none"; };
+            cardEl.appendChild(img);
+          } else if (cover && cover.type === "color") {
+            const bar = document.createElement("div");
+            bar.className = "card-cover-color";
+            bar.style.background = cover.color;
+            cardEl.appendChild(bar);
+          }
+
+          const inner = document.createElement("div");
+          inner.className = "card-inner";
+
+          if (card.labels && card.labels.length) {
+            const lblWrap = document.createElement("div");
+            lblWrap.className = "labels";
+            card.labels.forEach(lbl => {
+              const s = document.createElement("span");
+              s.className = "label";
+              s.style.background = getColor(lbl.color);
+              s.textContent = lbl.name || lbl.color || "";
+              lblWrap.appendChild(s);
+            });
+            inner.appendChild(lblWrap);
+          }
+
+          const title = document.createElement("div");
+          title.className = "card-title";
+          title.textContent = card.name;
+          inner.appendChild(title);
+
+          const hasDesc = card.desc && card.desc.trim().length > 0;
+          if (hasDesc) {
+            const snip = document.createElement("div");
+            snip.className = "card-snippet";
+            snip.textContent = card.desc.replace(/[#*`_\[\]]/g, "").trim();
+            inner.appendChild(snip);
+          }
+
+          const cardChecklists = (card.idChecklists || []).map(id => checklistsById[id]).filter(Boolean);
+          let totalItems = 0, doneItems = 0;
+          cardChecklists.forEach(cl => (cl.checkItems || []).forEach(i => { totalItems++; if (i.state === "complete") doneItems++; }));
+
+          const badges = [];
+          if (hasDesc) badges.push("◈ INTEL");
+          if (totalItems > 0) badges.push("☑ " + doneItems + "/" + totalItems);
+          if (card.attachments && card.attachments.length) badges.push("❖ " + card.attachments.length + " IMG");
+
+          if (badges.length) {
+            const bWrap = document.createElement("div");
+            bWrap.className = "card-badges";
+            badges.forEach(b => {
+              const sp = document.createElement("span");
+              sp.textContent = b;
+              bWrap.appendChild(sp);
+            });
+            inner.appendChild(bWrap);
+          }
+
+          cardEl.appendChild(inner);
+          cardEl.addEventListener("click", () => openCardModal(card, list.name, cardChecklists, cover));
+          cardsContainer.appendChild(cardEl);
+        });
+
+        listEl.appendChild(cardsContainer);
+        boardEl.appendChild(listEl);
+      });
+    }
