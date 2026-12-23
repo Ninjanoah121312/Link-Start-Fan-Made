@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,9 +11,9 @@
   <style>
     :root {
       --bg-deep: #060b14;
-      --glass-panel: rgba(13, 23, 42, 0.80);
-      --glass-card: rgba(23, 37, 64, 0.88);
-      --glass-card-hover: rgba(33, 53, 90, 0.96);
+      --glass-panel: rgba(13, 23, 42, 0.82);
+      --glass-card: rgba(23, 37, 64, 0.9);
+      --glass-card-hover: rgba(33, 53, 90, 0.97);
       --sao-cyan: #38bdf8;
       --sao-cyan-glow: rgba(56, 189, 248, 0.35);
       --sao-emerald: #10b981;
@@ -50,16 +51,17 @@
       z-index: 0;
     }
 
-    ::-webkit-scrollbar { width: 7px; height: 9px; }
-    ::-webkit-scrollbar-track { background: rgba(6, 11, 20, 0.5); }
+    ::-webkit-scrollbar { width: 8px; height: 10px; }
+    ::-webkit-scrollbar-track { background: rgba(6, 11, 20, 0.4); }
     ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--sao-cyan); }
 
+    /* ===== HEADER ===== */
     header {
       position: relative;
-      z-index: 10;
+      z-index: 20;
       padding: 12px 24px;
-      background: rgba(8, 15, 29, 0.88);
+      background: rgba(8, 15, 29, 0.9);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-hud);
       box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
@@ -68,29 +70,22 @@
       gap: 14px;
       align-items: center;
       justify-content: space-between;
-    }
-
-    .hud-brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .sao-diamond {
-      width: 32px;
-      height: 32px;
-      border: 2px solid var(--sao-cyan);
-      transform: rotate(45deg);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 14px var(--sao-cyan-glow);
       flex-shrink: 0;
     }
 
+    .hud-brand { display: flex; align-items: center; gap: 14px; }
+
+    .sao-diamond {
+      width: 32px; height: 32px;
+      border: 2px solid var(--sao-cyan);
+      transform: rotate(45deg);
+      display: grid; place-items: center;
+      box-shadow: 0 0 14px var(--sao-cyan-glow);
+      flex-shrink: 0;
+    }
     .sao-diamond::after {
       content: "";
-      width: 13px;
-      height: 13px;
+      width: 13px; height: 13px;
       background: var(--sao-cyan);
     }
 
@@ -116,8 +111,7 @@
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 7px; height: 7px;
       border-radius: 50%;
       background: var(--sao-emerald);
       box-shadow: 0 0 8px var(--sao-emerald);
@@ -141,12 +135,11 @@
       width: 240px;
       transition: all 0.2s;
     }
-
     input[type="search"]:focus {
       outline: none;
       border-color: var(--sao-cyan);
       box-shadow: 0 0 14px var(--sao-cyan-glow);
-      width: 275px;
+      width: 280px;
     }
 
     .hud-btn {
@@ -166,26 +159,26 @@
       align-items: center;
       gap: 6px;
     }
-
     .hud-btn:hover {
       background: var(--sao-cyan);
       color: #060b14;
       box-shadow: 0 0 16px var(--sao-cyan-glow);
     }
-
     .hud-btn input { display: none; }
 
+    /* ===== LIST NAV ===== */
     #list-nav {
       position: relative;
-      z-index: 9;
+      z-index: 15;
       display: flex;
       gap: 8px;
       padding: 8px 24px;
-      background: rgba(8, 15, 29, 0.65);
+      background: rgba(8, 15, 29, 0.7);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       overflow-x: auto;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-pill {
@@ -193,7 +186,7 @@
       font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.04em;
-      padding: 4px 12px;
+      padding: 5px 13px;
       border-radius: 3px;
       background: rgba(30, 41, 59, 0.7);
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -201,12 +194,13 @@
       cursor: pointer;
       transition: all 0.15s;
     }
-
-    .nav-pill:hover {
+    .nav-pill:hover, .nav-pill.active {
       border-color: var(--sao-cyan);
       color: #fff;
+      background: rgba(56, 189, 248, 0.15);
     }
 
+    /* ===== STATUS ===== */
     #status {
       position: relative;
       z-index: 5;
@@ -221,30 +215,33 @@
       font-family: 'Exo 2', sans-serif;
     }
 
+    /* ===== BOARD (horizontal lists) ===== */
     #board {
       position: relative;
       z-index: 5;
       flex: 1;
       display: flex;
-      gap: 18px;
-      padding: 18px 24px;
+      gap: 16px;
+      padding: 16px 20px 24px;
       overflow-x: auto;
       overflow-y: hidden;
       align-items: flex-start;
     }
 
+    /* ===== LIST ===== */
     .list {
       background: var(--glass-panel);
       backdrop-filter: blur(12px);
-      border-radius: 6px;
-      width: 315px;
-      min-width: 315px;
+      border-radius: 8px;
+      width: 300px;
+      min-width: 300px;
       max-height: 100%;
       display: flex;
       flex-direction: column;
       border: 1px solid var(--border-hud);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       position: relative;
+      flex-shrink: 0;
     }
 
     .list::before {
@@ -252,15 +249,15 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--sao-cyan), transparent);
-      border-radius: 6px 6px 0 0;
+      background: linear-gradient(90deg, var(--sao-cyan), transparent 70%);
+      border-radius: 8px 8px 0 0;
     }
 
     .list-header {
-      padding: 13px 15px;
+      padding: 14px 14px 12px;
       font-family: 'Exo 2', sans-serif;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       display: flex;
@@ -268,59 +265,67 @@
       align-items: center;
       border-bottom: 1px solid rgba(56, 189, 248, 0.15);
       color: #fff;
+      flex-shrink: 0;
     }
 
     .list-count {
       background: rgba(56, 189, 248, 0.15);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: var(--sao-cyan);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 3px;
     }
 
+    /* Cards container - THIS is the key for free vertical scrolling */
     .cards {
       padding: 10px;
       overflow-y: auto;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
       gap: 10px;
       flex: 1;
+      min-height: 0; /* important for flex children to scroll */
     }
 
+    /* ===== CARD ===== */
     .card {
       background: var(--glass-card);
-      border-radius: 5px;
+      border-radius: 6px;
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
       border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
     }
 
     .card:hover {
       background: var(--glass-card-hover);
       border-color: var(--sao-cyan);
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 12px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 14px rgba(56, 189, 248, 0.22);
     }
 
+    /* Better image covers - taller and show more of the image */
     .card-cover-img {
       width: 100%;
-      max-height: 155px;
+      height: 160px;           /* fixed taller height */
       object-fit: cover;
+      object-position: center top;
       display: block;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       background: #0b1324;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .card-cover-color {
-      height: 28px;
+      height: 8px;
       width: 100%;
     }
 
     .card-inner {
-      padding: 11px 13px;
+      padding: 11px 13px 12px;
     }
 
     .labels {
@@ -332,7 +337,7 @@
 
     .label {
       font-family: 'Exo 2', sans-serif;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -344,7 +349,7 @@
 
     .card-title {
       font-family: 'Exo 2', sans-serif;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 600;
       line-height: 1.35;
       color: #f8fafc;
@@ -370,41 +375,44 @@
       padding-top: 7px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       font-family: 'Exo 2', sans-serif;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--sao-cyan);
     }
 
+    /* ===== MODAL ===== */
     dialog {
       margin: auto;
-      background: rgba(11, 19, 36, 0.96);
+      background: rgba(11, 19, 36, 0.97);
       backdrop-filter: blur(18px);
       color: var(--text-main);
       border: 1px solid var(--sao-cyan);
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.85), 0 0 20px var(--sao-cyan-glow);
-      border-radius: 6px;
-      max-width: 760px;
+      border-radius: 8px;
+      max-width: 780px;
       width: 94%;
-      max-height: 88vh;
+      max-height: 90vh;
       padding: 0;
+      overflow: hidden;
     }
 
     dialog::backdrop {
       background: rgba(3, 7, 15, 0.82);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(5px);
     }
 
     .modal-hero {
       width: 100%;
-      max-height: 280px;
+      max-height: 320px;
       object-fit: cover;
+      object-position: center top;
       display: block;
       border-bottom: 1px solid var(--border-hud);
     }
 
     .modal-body {
-      padding: 22px 26px;
+      padding: 22px 26px 28px;
       overflow-y: auto;
-      max-height: 88vh;
+      max-height: calc(90vh - 40px);
     }
 
     .modal-top {
@@ -420,6 +428,7 @@
       font-size: 1.4rem;
       font-weight: 800;
       color: #fff;
+      line-height: 1.3;
     }
 
     .close-btn {
@@ -433,8 +442,8 @@
       cursor: pointer;
       text-transform: uppercase;
       font-size: 0.75rem;
+      flex-shrink: 0;
     }
-
     .close-btn:hover {
       background: #ef4444;
       color: #fff;
@@ -464,17 +473,8 @@
       color: var(--sao-cyan);
       margin: 10px 0 6px;
     }
-
-    .modal-desc ul {
-      padding-left: 20px;
-      margin: 6px 0;
-    }
-
-    .modal-desc a {
-      color: var(--sao-cyan);
-      text-decoration: underline;
-    }
-
+    .modal-desc ul { padding-left: 20px; margin: 6px 0; }
+    .modal-desc a { color: var(--sao-cyan); text-decoration: underline; }
     .modal-desc code {
       background: rgba(56, 189, 248, 0.15);
       padding: 2px 5px;
@@ -498,11 +498,13 @@
       color: var(--text-main);
       display: flex;
       flex-direction: column;
+      transition: border-color 0.15s;
     }
+    .att-card:hover { border-color: var(--sao-cyan); }
 
     .att-card img {
       width: 100%;
-      height: 130px;
+      height: 140px;
       object-fit: cover;
       background: #060b14;
     }
@@ -522,7 +524,6 @@
       padding: 14px;
       border-radius: 5px;
     }
-
     .checklist h4 {
       font-family: 'Exo 2', sans-serif;
       margin-bottom: 8px;
@@ -531,14 +532,12 @@
       letter-spacing: 0.05em;
       color: var(--sao-cyan);
     }
-
     .check-item {
       display: flex;
       gap: 8px;
       font-size: 0.88rem;
       padding: 4px 0;
     }
-
     .check-item.done {
       text-decoration: line-through;
       color: var(--text-dim);
@@ -619,10 +618,12 @@
 
     function getBestImageUrl(att) {
       if (!att) return null;
+      // Prefer larger previews
       if (att.previews && att.previews.length) {
         const sorted = [...att.previews].sort((a, b) => (b.width || 0) - (a.width || 0));
-        const medium = sorted.find(p => p.width <= 960) || sorted[0];
-        if (medium && medium.url) return medium.url;
+        // Prefer something around 600-1200px wide if available
+        const good = sorted.find(p => p.width >= 400 && p.width <= 1200) || sorted[0];
+        if (good && good.url) return good.url;
       }
       return att.url || null;
     }
@@ -636,14 +637,29 @@
     function findCardCover(card, actionsMap) {
       const cover = card.cover || {};
       const atts = card.attachments || [];
+
+      // 1. Explicit cover attachment
       if (cover.idAttachment) {
         const match = atts.find(a => a.id === cover.idAttachment);
-        if (match) return { type: "image", url: getBestImageUrl(match) };
-        if (actionsMap[cover.idAttachment]) return { type: "image", url: actionsMap[cover.idAttachment] };
+        if (match) {
+          const url = getBestImageUrl(match);
+          if (url) return { type: "image", url };
+        }
+        if (actionsMap[cover.idAttachment]) {
+          return { type: "image", url: actionsMap[cover.idAttachment] };
+        }
       }
+
+      // 2. First image attachment
       const firstImg = atts.find(isImageAttachment);
-      if (firstImg) return { type: "image", url: getBestImageUrl(firstImg) };
+      if (firstImg) {
+        const url = getBestImageUrl(firstImg);
+        if (url) return { type: "image", url };
+      }
+
+      // 3. Color cover
       if (cover.color) return { type: "color", color: getColor(cover.color) };
+
       return null;
     }
 
@@ -651,7 +667,9 @@
       const map = {};
       (data.actions || []).forEach(act => {
         const att = act.data && act.data.attachment;
-        if (att && att.id) map[att.id] = att.previewUrl2x || att.previewUrl || att.url;
+        if (att && att.id) {
+          map[att.id] = att.previewUrl2x || att.previewUrl || att.url;
+        }
       });
       return map;
     }
@@ -682,7 +700,7 @@
         html += `<div class="modal-desc">${renderMarkdown(card.desc)}</div>`;
       }
 
-      // Attachments
+      // All image attachments
       const atts = (card.attachments || []).filter(isImageAttachment);
       if (atts.length) {
         html += `<div class="attachments-grid">`;
@@ -691,7 +709,7 @@
           if (!url) return;
           html += `
             <a class="att-card" href="${url}" target="_blank" rel="noopener">
-              <img src="${url}" loading="lazy" onerror="this.style.display='none'" />
+              <img src="${url}" loading="lazy" onerror="this.parentElement.style.display='none'" />
               <div class="att-name">${escapeHtml(att.name || "Image")}</div>
             </a>`;
         });
@@ -725,7 +743,7 @@
       statusEl.style.display = "none";
 
       if (boardData.prefs && boardData.prefs.backgroundImage) {
-        document.body.style.backgroundImage = 'url("' + boardData.prefs.backgroundImage + '")';
+        document.body.style.backgroundImage = `url("${boardData.prefs.backgroundImage}")`;
       }
 
       const boardName = boardData.name || "Link Start [Fan Made]";
@@ -752,15 +770,18 @@
         });
 
         const listId = "list-" + list.id;
+
+        // Nav pill
         const pill = document.createElement("button");
         pill.className = "nav-pill";
-        pill.textContent = list.name + " (" + listCards.length + ")";
+        pill.textContent = `${list.name} (${listCards.length})`;
         pill.onclick = () => {
           const target = document.getElementById(listId);
-          if (target) target.scrollIntoView({ behavior: "smooth", inline: "start" });
+          if (target) target.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
         };
         navEl.appendChild(pill);
 
+        // List column
         const listEl = document.createElement("section");
         listEl.className = "list";
         listEl.id = listId;
@@ -778,12 +799,23 @@
           cardEl.className = "card";
           const cover = findCardCover(card, actionsMap);
 
+          // Cover image / color
           if (cover && cover.type === "image" && cover.url) {
             const img = document.createElement("img");
             img.className = "card-cover-img";
             img.src = cover.url;
             img.loading = "lazy";
-            img.onerror = () => { img.style.display = "none"; };
+            img.alt = "";
+            img.onerror = () => {
+              // fallback to a thin color bar if image fails
+              img.remove();
+              if (card.cover && card.cover.color) {
+                const bar = document.createElement("div");
+                bar.className = "card-cover-color";
+                bar.style.background = getColor(card.cover.color);
+                cardEl.insertBefore(bar, cardEl.firstChild);
+              }
+            };
             cardEl.appendChild(img);
           } else if (cover && cover.type === "color") {
             const bar = document.createElement("div");
@@ -795,6 +827,7 @@
           const inner = document.createElement("div");
           inner.className = "card-inner";
 
+          // Labels
           if (card.labels && card.labels.length) {
             const lblWrap = document.createElement("div");
             lblWrap.className = "labels";
@@ -808,11 +841,13 @@
             inner.appendChild(lblWrap);
           }
 
+          // Title
           const title = document.createElement("div");
           title.className = "card-title";
-          title.textContent = card.name;
+          title.textContent = card.name || "(untitled)";
           inner.appendChild(title);
 
+          // Snippet
           const hasDesc = card.desc && card.desc.trim().length > 0;
           if (hasDesc) {
             const snip = document.createElement("div");
@@ -821,6 +856,7 @@
             inner.appendChild(snip);
           }
 
+          // Badges
           const cardChecklists = (card.idChecklists || [])
             .map(id => checklistsById[id])
             .filter(Boolean);
@@ -835,9 +871,9 @@
 
           const badges = [];
           if (hasDesc) badges.push("◈ INTEL");
-          if (totalItems > 0) badges.push("☑ " + doneItems + "/" + totalItems);
+          if (totalItems > 0) badges.push(`☑ ${doneItems}/${totalItems}`);
           if (card.attachments && card.attachments.length)
-            badges.push("❖ " + card.attachments.length + " IMG");
+            badges.push(`❖ ${card.attachments.length}`);
 
           if (badges.length) {
             const bWrap = document.createElement("div");
@@ -889,10 +925,10 @@
       if (e.target === e.currentTarget) e.currentTarget.close();
     });
 
-    // Try to auto-load board.json
+    // Try auto-load board.json
     fetch("board.json")
       .then(r => {
-        if (!r.ok) throw new Error("board.json not found");
+        if (!r.ok) throw new Error("not found");
         return r.json();
       })
       .then(data => {
